@@ -1,0 +1,1135 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerador de Sensibilidade Mobile</title>
+<meta name="description" content="Gerador de configuração de sensibilidade para celular."><style>
+:root{
+  --bg:#07111f;
+  --card:#0c1728;
+  --card2:#101d31;
+  --muted:#94a3b8;
+  --text:#eef6ff;
+  --accent:#6ee7b7;
+  --accent2:#60a5fa;
+  --border:rgba(255,255,255,.08);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  padding:18px;
+  color:var(--text);
+  background:
+    radial-gradient(900px 500px at 10% 0%,rgba(96,165,250,.12),transparent 60%),
+    radial-gradient(800px 500px at 100% 100%,rgba(110,231,183,.08),transparent 60%),
+    var(--bg);
+}
+
+button,select,input{font:inherit}
+button,a,select,input{touch-action:manipulation}
+
+.container{
+  width:100%;
+  max-width:1120px;
+  margin:auto;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.logo{
+  width:58px;
+  height:58px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#061522;
+  font-size:22px;
+  font-weight:900;
+  box-shadow:0 10px 35px rgba(0,0,0,.35);
+}
+
+h1{
+  margin:0;
+  font-size:clamp(20px,4vw,28px);
+}
+
+.lead{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 420px;
+  gap:16px;
+}
+
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:17px;
+  box-shadow:0 15px 45px rgba(0,0,0,.28);
+}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.section-title h2{
+  margin:0;
+  font-size:16px;
+}
+
+.section-title small{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.controls{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.field{
+  padding:12px;
+  border-radius:12px;
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--border);
+}
+
+.model-select{
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
+}
+
+.model-box{flex:1}
+
+label{
+  display:block;
+  color:#dbeafe;
+  font-size:12px;
+  margin-bottom:7px;
+  font-weight:600;
+}
+
+select{
+  width:100%;
+  min-height:42px;
+  padding:9px 11px;
+  color:var(--text);
+  background:#0a1424;
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
+}
+
+select:focus{
+  border-color:var(--accent2);
+}
+
+.sliders{
+  display:grid;
+  gap:12px;
+}
+
+.slider-row{
+  display:grid;
+  grid-template-columns:145px minmax(0,1fr) 55px;
+  gap:10px;
+  align-items:center;
+}
+
+.slider-row label{
+  margin:0;
+  font-size:12px;
+}
+
+input[type="range"]{
+  width:100%;
+  accent-color:var(--accent2);
+  cursor:pointer;
+}
+
+.val{
+  text-align:right;
+  color:var(--accent);
+  font-size:12px;
+  font-weight:700;
+}
+
+.row-space{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.flex{
+  display:flex;
+  gap:7px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.badge{
+  padding:7px 9px;
+  border-radius:9px;
+  color:var(--muted);
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+  font-size:11px;
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  min-height:40px;
+  padding:9px 13px;
+  border:0;
+  border-radius:10px;
+  color:#061522;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  font-weight:800;
+  cursor:pointer;
+  transition:.15s transform,.15s opacity;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+
+.btn.ghost{
+  color:var(--accent);
+  background:transparent;
+  border:1px solid var(--border);
+}
+
+.btn.danger{
+  color:#fff;
+  background:linear-gradient(135deg,#fb7185,#e11d48);
+}
+
+.preview{
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:#050c17;
+}
+
+canvas{
+  display:block;
+  width:100%;
+  height:245px;
+  background:
+    radial-gradient(circle at center,rgba(96,165,250,.08),transparent 50%);
+  cursor:crosshair;
+  touch-action:none;
+}
+
+.preview-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px;
+  border-top:1px solid var(--border);
+}
+
+.preview-stats{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.config-title{
+  margin:13px 0 7px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+pre.config{
+  min-height:220px;
+  max-height:310px;
+  overflow:auto;
+  margin:0;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#050b14;
+  color:#bfeef5;
+  font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+.profiles{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:7px;
+}
+
+.chip{
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:rgba(255,255,255,.03);
+  color:var(--muted);
+  cursor:pointer;
+  font-size:11px;
+}
+
+.chip:hover{
+  color:var(--text);
+  border-color:rgba(110,231,183,.35);
+}
+
+.small{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.help{
+  margin-top:12px;
+  padding:11px;
+  border-radius:11px;
+  background:rgba(96,165,250,.05);
+  border:1px solid rgba(96,165,250,.12);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+footer{
+  margin-top:15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  z-index:20;
+  transform:translate(-50%,20px);
+  padding:10px 14px;
+  border-radius:10px;
+  background:#111d2e;
+  border:1px solid var(--border);
+  color:var(--text);
+  box-shadow:0 10px 35px rgba(0,0,0,.4);
+  opacity:0;
+  pointer-events:none;
+  transition:.2s;
+  font-size:12px;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+}
+
+@media(max-width:620px){
+  body{padding:10px}
+
+  header{align-items:flex-start}
+
+  .logo{
+    width:48px;
+    height:48px;
+    border-radius:13px;
+  }
+
+  .card{
+    padding:13px;
+    border-radius:14px;
+  }
+
+  .model-select{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .slider-row{
+    grid-template-columns:1fr 58px;
+    gap:7px;
+  }
+
+  .slider-row label{
+    grid-column:1/-1;
+  }
+
+  .row-space{
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  .actions{width:100%}
+
+  .actions .btn{flex:1}
+
+  .preview-footer{
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  .preview-footer .actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+
+  canvas{height:220px}
+}
+
+@media(max-width:380px){
+  .preview-footer .actions{
+    grid-template-columns:1fr;
+  }
+}
+</style></head><body><div class="container"><header>
+  <div class="logo">S</div>
+  <div>
+    <h1>Gerador de Sensibilidade</h1>
+    <p class="lead">
+      Escolha o celular, ajuste os valores e gere sua configuração.
+    </p>
+  </div>
+</header><main class="grid"><section class="card">  <div class="section-title">
+    <h2>⚙️ Ajustes</h2>
+    <small>Configuração local</small>
+  </div>  <div class="controls"><div class="field model-select">
+
+  <div class="model-box">
+    <label for="model">📱 Modelo do celular</label>
+    <select id="model"></select>
+  </div>
+
+  <div class="actions">
+    <button id="customBtn" class="btn ghost">+ Custom</button>
+    <button id="resetBtn" class="btn ghost">Reset</button>
+  </div>
+
+</div>
+
+<div class="sliders">
+
+  <div class="slider-row">
+    <label for="sensX">Sensibilidade Horizontal</label>
+    <input id="sensX" type="range" min="0.1" max="10" step="0.1">
+    <div class="val" id="v-sensX">2.5</div>
+  </div>
+
+  <div class="slider-row">
+    <label for="sensY">Sensibilidade Vertical</label>
+    <input id="sensY" type="range" min="0.1" max="10" step="0.1">
+    <div class="val" id="v-sensY">2.5</div>
+  </div>
+
+  <div class="slider-row">
+    <label for="sensADS">ADS / Mira</label>
+    <input id="sensADS" type="range" min="0.1" max="10" step="0.1">
+    <div class="val" id="v-sensADS">1.0</div>
+  </div>
+
+  <div class="slider-row">
+    <label for="dpi">DPI simulado</label>
+    <input id="dpi" type="range" min="50" max="1600" step="10">
+    <div class="val" id="v-dpi">400</div>
+  </div>
+
+  <div class="slider-row">
+    <label for="smooth">Suavização</label>
+    <input id="smooth" type="range" min="0" max="1" step="0.01">
+    <div class="val" id="v-smooth">0.12</div>
+  </div>
+
+  <div class="slider-row">
+    <label for="fov">FOV / Campo</label>
+    <input id="fov" type="range" min="60" max="120" step="1">
+    <div class="val" id="v-fov">90°</div>
+  </div>
+
+</div>
+
+<div class="row-space">
+
+  <div class="flex">
+    <div class="badge" id="currentModelBadge">Modelo: —</div>
+    <div class="badge" id="previewMultiplier">Multiplicador: 1x</div>
+  </div>
+
+  <div class="actions">
+    <button id="applyBtn" class="btn">Gerar Configuração</button>
+    <button id="saveProfile" class="btn ghost">Salvar Perfil</button>
+    <button id="shareBtn" class="btn ghost">Gerar Link</button>
+  </div>
+
+</div>
+
+<div>
+  <div class="small">Perfis salvos neste aparelho:</div>
+  <div class="profiles" id="profiles"></div>
+</div>
+
+  </div>
+</section><aside class="card">  <div class="section-title">
+    <h2>🎯 Pré-visualização</h2>
+    <small>Teste de movimento</small>
+  </div>  <div class="preview"><canvas id="canvas" width="800" height="440"></canvas>
+
+<div class="preview-footer">
+
+  <div class="preview-stats" id="stats">
+    Arraste no quadro para testar.
+  </div>
+
+  <div class="actions">
+    <button id="copyBtn" class="btn ghost">Copiar</button>
+    <a id="downloadA" class="btn" download="sensibilidade.cfg">
+      Baixar
+    </a>
+  </div>
+
+</div>
+
+  </div>  <div class="config-title">
+    Configuração gerada:
+  </div>  <pre id="configOut" class="config"></pre>  <div class="help">
+    ℹ️ Esta ferramenta gera uma configuração de referência.
+    Os valores não alteram diretamente as configurações internas
+    do celular ou de um jogo.
+  </div></aside></main><footer>
+  Gerador de Sensibilidade Mobile • Funciona localmente • Sem servidor
+</footer></div><div id="toast" class="toast"></div><script>
+(function(){
+
+"use strict";
+
+/* =========================
+   CONFIGURAÇÕES
+========================= */
+
+const DEFAULT_MODEL = {
+  sensX:2.5,
+  sensY:2.5,
+  sensADS:1.0,
+  dpi:400,
+  smooth:0.12,
+  fov:90
+};
+
+const MODELS = {
+
+  "Generic Android (médio)":{
+    sensX:2.5,sensY:2.5,sensADS:1.0,
+    dpi:400,smooth:0.12,fov:90
+  },
+
+  "Samsung Galaxy S21":{
+    sensX:2.8,sensY:2.6,sensADS:0.95,
+    dpi:480,smooth:0.10,fov:90
+  },
+
+  "Samsung Galaxy A54":{
+    sensX:2.7,sensY:2.6,sensADS:1.0,
+    dpi:450,smooth:0.12,fov:90
+  },
+
+  "Samsung Galaxy A34":{
+    sensX:2.6,sensY:2.5,sensADS:1.0,
+    dpi:420,smooth:0.13,fov:90
+  },
+
+  "Motorola Moto G24":{
+    sensX:2.7,sensY:2.6,sensADS:1.0,
+    dpi:400,smooth:0.12,fov:90
+  },
+
+  "Motorola Moto G54":{
+    sensX:2.8,sensY:2.7,sensADS:0.98,
+    dpi:440,smooth:0.11,fov:90
+  },
+
+  "Xiaomi Redmi Note 10":{
+    sensX:2.4,sensY:2.3,sensADS:1.0,
+    dpi:450,smooth:0.12,fov:90
+  },
+
+  "Xiaomi Redmi Note 12":{
+    sensX:2.7,sensY:2.6,sensADS:0.98,
+    dpi:440,smooth:0.11,fov:90
+  },
+
+  "POCO F3":{
+    sensX:2.6,sensY:2.6,sensADS:1.02,
+    dpi:395,smooth:0.11,fov:90
+  },
+
+  "iPhone 12 / 13 mini":{
+    sensX:2.2,sensY:2.2,sensADS:1.05,
+    dpi:326,smooth:0.14,fov:90
+  },
+
+  "iPhone 13 Pro Max":{
+    sensX:2.9,sensY:2.7,sensADS:0.98,
+    dpi:458,smooth:0.09,fov:90
+  },
+
+  "iPhone 14":{
+    sensX:2.7,sensY:2.6,sensADS:1.0,
+    dpi:460,smooth:0.10,fov:90
+  },
+
+  "iPhone 15":{
+    sensX:2.8,sensY:2.7,sensADS:0.98,
+    dpi:460,smooth:0.09,fov:90
+  },
+
+  "Custom":{
+    ...DEFAULT_MODEL
+  }
+
+};
+
+/* =========================
+   ELEMENTOS
+========================= */
+
+const $ = id => document.getElementById(id);
+
+const modelSel = $("model");
+
+const sensX = $("sensX");
+const sensY = $("sensY");
+const sensADS = $("sensADS");
+const dpi = $("dpi");
+const smooth = $("smooth");
+const fov = $("fov");
+
+const vSensX = $("v-sensX");
+const vSensY = $("v-sensY");
+const vSensADS = $("v-sensADS");
+const vDpi = $("v-dpi");
+const vSmooth = $("v-smooth");
+const vFov = $("v-fov");
+
+const currentModelBadge = $("currentModelBadge");
+const previewMultiplier = $("previewMultiplier");
+
+const applyBtn = $("applyBtn");
+const resetBtn = $("resetBtn");
+const customBtn = $("customBtn");
+const saveProfileBtn = $("saveProfile");
+const shareBtn = $("shareBtn");
+
+const profilesEl = $("profiles");
+const configOut = $("configOut");
+const copyBtn = $("copyBtn");
+const downloadA = $("downloadA");
+
+const canvas = $("canvas");
+const stats = $("stats");
+const toast = $("toast");
+
+const ctx = canvas.getContext("2d");
+
+const LS_KEY = "mobile_sens_profiles_v3";
+
+let toastTimer = null;
+
+let currentPoint = {
+  x:canvas.width / 2,
+  y:canvas.height / 2
+};
+
+let lastPointer = null;
+
+/* =========================
+   TOAST
+========================= */
+
+function showToast(message){
+
+  clearTimeout(toastTimer);
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  toastTimer = setTimeout(function(){
+    toast.classList.remove("show");
+  },1800);
+
+}
+
+/* =========================
+   MODELOS
+========================= */
+
+function populateModels(){
+
+  modelSel.innerHTML = "";
+
+  Object.keys(MODELS).forEach(function(name){
+
+    const option = document.createElement("option");
+
+    option.value = name;
+    option.textContent = name;
+
+    modelSel.appendChild(option);
+
+  });
+
+  modelSel.value = "Generic Android (médio)";
+
+}
+
+function setValues(values){
+
+  sensX.value = values.sensX;
+  sensY.value = values.sensY;
+  sensADS.value = values.sensADS;
+  dpi.value = values.dpi;
+  smooth.value = values.smooth;
+  fov.value = values.fov;
+
+  updateUI();
+
+}
+
+function getValues(){
+
+  return {
+
+    model:modelSel.value,
+
+    sensX:Number(sensX.value),
+    sensY:Number(sensY.value),
+    sensADS:Number(sensADS.value),
+
+    dpi:Number(dpi.value),
+    smooth:Number(smooth.value),
+    fov:Number(fov.value)
+
+  };
+
+}
+
+/* =========================
+   MULTIPLICADOR
+========================= */
+
+function calcMultiplier(){
+
+  const average =
+    (Number(sensX.value) + Number(sensY.value)) / 2;
+
+  const dpiFactor =
+    Number(dpi.value) / 400;
+
+  return average /
+    Math.sqrt(Math.max(dpiFactor,.01));
+
+}
+
+/* =========================
+   UI
+========================= */
+
+function updateUI(){
+
+  vSensX.textContent =
+    Number(sensX.value).toFixed(2);
+
+  vSensY.textContent =
+    Number(sensY.value).toFixed(2);
+
+  vSensADS.textContent =
+    Number(sensADS.value).toFixed(2);
+
+  vDpi.textContent =
+    Number(dpi.value);
+
+  vSmooth.textContent =
+    Number(smooth.value).toFixed(2);
+
+  vFov.textContent =
+    Number(fov.value) + "°";
+
+  currentModelBadge.textContent =
+    "Modelo: " + modelSel.value;
+
+  previewMultiplier.textContent =
+    "Multiplicador: " +
+    calcMultiplier().toFixed(2) + "x";
+
+  drawCanvas();
+
+}
+
+/* =========================
+   CONFIGURAÇÃO
+========================= */
+
+function buildConfig(){
+
+  const values = getValues();
+
+  return {
+
+    meta:{
+      generatedAt:new Date().toISOString(),
+      source:"Gerador de Sensibilidade Mobile",
+      model:values.model
+    },
+
+    settings:{
+      horizontal_sensitivity:values.sensX,
+      vertical_sensitivity:values.sensY,
+      ads_sensitivity:values.sensADS,
+      dpi_simulated:values.dpi,
+      smoothing:values.smooth,
+      fov:values.fov
+    },
+
+    notes:
+      "Valores de referência. Ajuste conforme o jogo, aparelho e preferência."
+
+  };
+
+}
+
+function configToText(config){
+
+  const lines = [];
+
+  lines.push("# GERADOR DE SENSIBILIDADE MOBILE");
+
+  lines.push(
+    "# Modelo: " + config.meta.model
+  );
+
+  lines.push(
+    "# Gerado em: " + config.meta.generatedAt
+  );
+
+  lines.push("");
+
+  Object.entries(config.settings).forEach(function(item){
+
+    const key = item[0];
+    const value = item[1];
+
+    lines.push(key + "=" + value);
+
+  });
+
+  lines.push("");
+  lines.push("# JSON");
+
+  lines.push(
+    JSON.stringify(config,null,2)
+  );
+
+  return lines.join("\n");
+
+}
+
+/* =========================
+   APLICAR / GERAR
+========================= */
+
+function applyLive(){
+
+  const config = buildConfig();
+
+  configOut.textContent =
+    JSON.stringify(config,null,2);
+
+  const text = configToText(config);
+
+  const blob =
+    new Blob(
+      [text],
+      {type:"text/plain;charset=utf-8"}
+    );
+
+  if(downloadA.dataset.url){
+
+    URL.revokeObjectURL(
+      downloadA.dataset.url
+    );
+
+  }
+
+  const url =
+    URL.createObjectURL(blob);
+
+  downloadA.href = url;
+  downloadA.dataset.url = url;
+
+  const safeName =
+    String(config.meta.model)
+      .replace(/[\\/:*?"<>|]/g,"_")
+      .trim() ||
+      "sensibilidade";
+
+  downloadA.download =
+    safeName + ".cfg";
+
+}
+
+/* =========================
+   SLIDERS
+========================= */
+
+[
+  sensX,
+  sensY,
+  sensADS,
+  dpi,
+  smooth,
+  fov
+
+].forEach(function(input){
+
+  input.addEventListener("input",function(){
+
+    updateUI();
+    applyLive();
+
+  });
+
+});
+
+/* =========================
+   SELETOR
+========================= */
+
+modelSel.addEventListener("change",function(){
+
+  const model =
+    MODELS[modelSel.value];
+
+  if(model){
+
+    setValues(model);
+    applyLive();
+
+  }
+
+});
+
+/* =========================
+   RESET
+========================= */
+
+resetBtn.addEventListener("click",function(){
+
+  const model =
+    MODELS[modelSel.value];
+
+  setValues(model || DEFAULT_MODEL);
+
+  applyLive();
+
+  showToast("Valores restaurados.");
+
+});
+
+/* =========================
+   CUSTOM
+========================= */
+
+customBtn.addEventListener("click",function(){
+
+  const name =
+    prompt(
+      "Nome do seu modelo:",
+      "Meu Celular"
+    );
+
+  if(!name || !name.trim()) return;
+
+  const cleanName = name.trim();
+
+  if(MODELS[cleanName]){
+
+    showToast("Esse nome já existe.");
+
+    return;
+
+  }
+
+  const values = getValues();
+
+  MODELS[cleanName] = {
+
+    sensX:values.sensX,
+    sensY:values.sensY,
+    sensADS:values.sensADS,
+    dpi:values.dpi,
+    smooth:values.smooth,
+    fov:values.fov
+
+  };
+
+  const option =
+    document.createElement("option");
+
+  option.value = cleanName;
+  option.textContent = cleanName;
+
+  modelSel.appendChild(option);
+
+  modelSel.value = cleanName;
+
+  updateUI();
+  applyLive();
+
+  showToast("Modelo personalizado criado.");
+
+});
+
+/* =========================
+   PERFIS
+========================= */
+
+function loadProfiles(){
+
+  try{
+
+    const raw =
+      localStorage.getItem(LS_KEY);
+
+    if(!raw) return [];
+
+    const data =
+      JSON.parse(raw);
+
+    return Array.isArray(data)
+      ? data
+      : [];
+
+  }catch(error){
+
+    return [];
+
+  }
+
+}
+
+function saveProfiles(profiles){
+
+  try{
+
+    localStorage.setItem(
+      LS_KEY,
+      JSON.stringify(profiles)
+    );
+
+    return true;
+
+  }catch(error){
+
+    showToast("Não foi possível salvar.");
+
+    return false;
+
+  }
+
+}
+
+function renderProfiles(){
+
+  profilesEl.innerHTML = "";
+
+  const profiles =
+    loadProfiles();
+
+  if(!profiles.length){
+
+    const empty =
+      document.createElement("span");
+
+    empty.className = "small";
+    empty.textContent =
+      "Nenhum perfil salvo.";
+
+    profilesEl.appendChild(empty);
+
+    return;
+
+  }
+
+  profiles.forEach(function(profile,index){
+
+    const wrap =
+      document.createElement("div");
+
+    wrap.style.display = "flex";
+    wrap.style.gap = "4px";
+
+    const button =
+      document.createElement("button");
+
+    button.type = "button";
+    button.className = "chip";
+
+    button.textContent =
+      profile.name ||
+      "Perfil " + (index + 1);
+
+    button.addEventListener("click",function(){
+
+      if(profile.model &&
+         modelSel.querySelector(
+           "option[value=\"" +
+           CSS.escape(profile.model) +
+           "\"]"
+         )){
+
+        modelSel.value =
+          profile.model;
+
+      }else{
+
+        modelSel.value = "Custom";
+
+      
